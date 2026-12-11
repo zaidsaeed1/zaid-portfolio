@@ -214,20 +214,22 @@ const projects = [
   },
   {
     number: "08",
-    name: "Flower Detection App",
-    category: "COMPUTER VISION",
+    name: "OFFR App",
+    category: "DEALS & DISCOUNTS PLATFORM",
     year: "2024",
     description:
-      "Built a mobile application for real-time flower species identification using machine learning and computer vision.",
+      "A deals and discounts platform that connects users with exclusive offers from nearby restaurants, cafes and brands, with separate user, vendor and admin modules.",
     features: [
-      "Flower species identification",
-      "Image classification",
-      "Computer vision algorithms",
-      "Flutter image capture interface",
+      "Nearby offers with map integration, city selector and filters",
+      "OTP authentication, profiles and push notifications",
+      "Subscriptions (OFFR Gold) via payment gateway integration",
+      "QR offer redemption, reviews, saved deals and referrals",
+      "User, vendor and admin modules with a MySQL backend",
+      "Dark / light mode and REST API integrations",
     ],
-    tech: ["Flutter", "AI/ML", "Computer Vision"],
-    symbol: "❀",
-    color: "from-orange-500/25 via-pink-500/10 to-transparent",
+    tech: ["Flutter", "Dart", "REST APIs", "MySQL", "Google Maps", "Payment Gateway"],
+    symbol: "%",
+    color: "from-yellow-400/25 via-amber-500/10 to-transparent",
   },
   {
     number: "09",
@@ -347,15 +349,56 @@ const paScreenshots = [
   { src: "/projects/pa-geographic_distribution.jpeg", title: "Geographic Distribution" },
 ];
 
+const offrScreenshots = [
+  { src: "/projects/OFFR_Rwanda_Screenshots/01%20-%20Onboarding.png", title: "Onboarding" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/02%20-%20Home%20-%20Guest%20(Kigali,%20Rwanda).png", title: "Home — Guest (Kigali, Rwanda)" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/03%20-%20Home%20-%20Deals%20&%20Gold%20banner.png", title: "Home — Deals & Gold banner" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/04%20-%20Map%20-%20Kigali%20deals.png", title: "Map — Kigali deals" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/05%20-%20Map%20-%20Vendor%20offers.png", title: "Map — Vendor offers" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/06%20-%20City%20Selector.png", title: "City Selector" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/08%20-%20Search%20results.png", title: "Search results" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/09%20-%20Filters.png", title: "Filters" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/10%20-%20Category%20-%20Restaurants.png", title: "Category — Restaurants" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/12%20-%20Discover%20Offers.png", title: "Discover Offers" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/13%20-%20Categories%20tab.png", title: "Categories tab" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/14%20-%20Deal%20Details%20-%20Guest.png", title: "Deal Details — Guest" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/15%20-%20Deal%20Details%20-%20Terms.png", title: "Deal Details — Terms" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/17%20-%20Login%20-%20Filled.png", title: "Login — Filled" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/19%20-%20Sign%20Up%20-%20Filled.png", title: "Sign Up — Filled" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/20%20-%20Forgot%20Password.png", title: "Forgot Password" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/21%20-%20OTP%20Verification.png", title: "OTP Verification" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/22%20-%20Home%20-%20Signed%20in.png", title: "Home — Signed in" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/23%20-%20Deal%20Details%20-%20Signed%20in.png", title: "Deal Details — Signed in" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/24%20-%20Redeem%20Offer%20-%20QR.png", title: "Redeem Offer — QR" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/25%20-%20Vendor%20Profile.png", title: "Vendor Profile" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/26%20-%20Vendor%20Profile%20-%20Deals.png", title: "Vendor Profile — Deals" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/27%20-%20Reviews%20&%20Ratings.png", title: "Reviews & Ratings" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/28%20-%20Add%20Review.png", title: "Add Review" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/29%20-%20Notifications.png", title: "Notifications" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/30%20-%20Saved%20Deals.png", title: "Saved Deals" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/31%20-%20Profile.png", title: "Profile" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/32%20-%20Redemption%20History.png", title: "Redemption History" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/34%20-%20OFFR%20Gold%20-%20Pricing.png", title: "OFFR Gold — Pricing" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/35%20-%20Referrals.png", title: "Referrals" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/36%20-%20Follow%20Us.png", title: "Follow Us" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/37%20-%20Settings.png", title: "Settings" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/38%20-%20Update%20Password.png", title: "Update Password" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/39%20-%20Log%20Out%20dialog.png", title: "Log Out dialog" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/40%20-%20Home%20-%20Light%20mode.png", title: "Home — Light mode" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/41%20-%20Settings%20-%20Light%20mode.png", title: "Settings — Light mode" },
+  { src: "/projects/OFFR_Rwanda_Screenshots/42%20-%20Edit%20Profile%20-%20Light%20mode.png", title: "Edit Profile — Light mode" },
+];
+
 type Screenshot = { src: string; title: string };
 
 // Projects with a screenshot gallery, keyed by project number.
 // `cover` picks the 3 screenshots shown on the project card (middle one is raised).
 // `coverCrop` (e.g. 115) enlarges card thumbnails to that % height and clips the bottom,
 // hiding captions baked into mockup images.
+// `screenBg` sets the tile colour behind portrait screenshots (default white) for dark-themed apps.
 const projectGalleries: Record<
   string,
-  { id: string; eyebrow: string; title: string; tech: string[]; screenshots: Screenshot[]; cover: number[]; landscape?: boolean; coverZoom?: number; coverCrop?: number }
+  { id: string; eyebrow: string; title: string; tech: string[]; screenshots: Screenshot[]; cover: number[]; landscape?: boolean; coverZoom?: number; coverCrop?: number; screenBg?: string }
 > = {
   "01": {
     id: "pla",
@@ -418,6 +461,15 @@ const projectGalleries: Record<
     screenshots: novaScreenshots,
     cover: [0, 2, 4],
     coverCrop: 115,
+  },
+  "08": {
+    id: "offr",
+    eyebrow: "DEALS & DISCOUNTS PLATFORM",
+    title: "OFFR App",
+    tech: ["Flutter", "Dart", "REST APIs", "MySQL", "Google Maps", "Payment Gateway", "OTP Auth"],
+    screenshots: offrScreenshots,
+    cover: [17, 3, 9],
+    screenBg: "#0b1120",
   },
   "09": {
     id: "converter",
@@ -880,6 +932,7 @@ export default function Home() {
                   return (
                     <div
                       key={screen.src}
+                      style={gallery.screenBg ? { backgroundColor: gallery.screenBg } : undefined}
                       className={`overflow-hidden rounded-xl border border-white/20 bg-white shadow-xl transition duration-500 group-hover:-translate-y-2 ${
                         index === 1 ? "-translate-y-1" : "translate-y-0"
                       } ${gallery.coverCrop ? "h-48 sm:h-52" : ""}`}
@@ -1032,7 +1085,10 @@ export default function Home() {
               href={`#${gallery.id}-image-${index + 1}`}
               className="group block overflow-hidden rounded-2xl border border-white/10 bg-[#151923] p-2 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50"
             >
-              <div className={`overflow-hidden rounded-xl ${gallery.landscape ? "bg-black" : "bg-white"}`}>
+              <div
+                style={gallery.screenBg ? { backgroundColor: gallery.screenBg } : undefined}
+                className={`overflow-hidden rounded-xl ${gallery.landscape ? "bg-black" : "bg-white"}`}
+              >
                 <Image
                   src={screen.src}
                   alt={screen.title}
@@ -1084,6 +1140,7 @@ export default function Home() {
                   alt={screen.title}
                   width={gallery.landscape ? 1600 : 700}
                   height={gallery.landscape ? 900 : 1400}
+                  style={gallery.screenBg ? { backgroundColor: gallery.screenBg } : undefined}
                   className={`max-h-[78vh] w-auto max-w-full rounded-xl object-contain ${
                     gallery.landscape ? "bg-black" : "bg-white"
                   }`}
