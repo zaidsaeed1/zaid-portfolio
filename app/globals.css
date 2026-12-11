@@ -24,3 +24,145 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #08090d;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+/* ========================================
+   PORTFOLIO ANIMATIONS
+======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatPhoto {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gradientMove {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.reveal {
+  animation: fadeInUp 0.85s ease both;
+}
+
+.reveal-delay-1 {
+  animation: fadeInUp 0.85s ease 0.15s both;
+}
+
+.reveal-delay-2 {
+  animation: fadeInUp 0.85s ease 0.3s both;
+}
+
+.float-photo {
+  animation: floatPhoto 5s ease-in-out infinite;
+}
+
+.glow-animation {
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    100deg,
+    #60a5fa,
+    #67e8f9,
+    #a78bfa,
+    #60a5fa
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 7s ease infinite;
+}
+
+.card-lift {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-7px);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 18px 45px rgba(37, 99, 235, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Project screenshot galleries (pure CSS, driven by URL hash) */
+.project-gallery-modal {
+  display: none;
+}
+
+/* Open a gallery */
+.project-gallery-modal:target {
+  display: flex;
+}
+
+/* Keep a gallery open while one of its screenshots is enlarged */
+.project-gallery-modal:has(.project-image-lightbox:target) {
+  display: flex;
+}
+
+/* Individual screenshot lightbox */
+.project-image-lightbox {
+  display: none;
+}
+
+.project-image-lightbox:target {
+  display: flex;
+}
